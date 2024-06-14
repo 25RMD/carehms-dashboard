@@ -17,6 +17,9 @@ import Clock from '../../public/dashboardIcons/clock.svg';
 import Star from '../../public/dashboardIcons/star.svg';
 import Fadedclock from '../../public/dashboardIcons/fadedclock.svg';
 
+import AppointmentDashboard from '../../components/shared/dashboard-chart';
+
+
 import { motion } from "framer-motion"
 
 import { BarChart } from '@mui/x-charts/BarChart';
@@ -114,7 +117,7 @@ const Dashboard = () => {
               className="min-w-[340px] min-h-[260px] border hover:shadow-xl hover:bg-[#FAFAFA] rounded-2xl mb-[20px] flex flex-col  text-[#232323]">
                 <div className="h-[55px] p-[12px] flex justify-between items-center border border-x-0 border-t-0">
                   <div className="cursor-default"><h1 className="font-semibold">Doctors on sit today</h1></div>
-                  <div className="flex items-center cursor-pointer"><h1 className="text-sm font-semibold text-[#1B08FD]">See all</h1><Image alt="Diagonal Arrow" src={Darrow} height={5.55} width={5.55}/></div>
+                  <div className="flex items-center cursor-pointer"><h1 className="text-sm font-semibold text-[#1B08FD]">See all</h1><Image alt="Diagonal Arrow" src={Darrow} height={20} width={20 }/></div>
                 </div>
                 <div className="flex flex-col m-auto items-center">
                   {[...Array(3)].map((_, index) => (
@@ -128,7 +131,7 @@ const Dashboard = () => {
                           </div>
                         </div>
                         <button className="ml-2 items-center">
-                          <Image alt="Right Arrow" src={Rarrow} />
+                          <Image alt="Right Arrow" src={Rarrow} width={16} height={16} />
                         </button>
                       </div>
                     </div>
@@ -223,20 +226,11 @@ const Dashboard = () => {
             <section className="flex">
               <motion.div 
               whileHover={{ scale: 1.02, y:-10}}
-              className="w-full min-h-[481px] border hover:shadow-xl rounded-xl mb-[20px] flex flex-col p-[20px] text-[#232323]">
-                <div className="flex flex-col items-center justify-center" style={{ width: '100%', height: '100%' }}>
-                  <BarChart
-                    series={[
-                      { data: [3, 4, 1, 6, 5], stack: 'A', label: 'Series A1' },
-                      { data: [4, 3, 1, 5, 8], stack: 'A', label: 'Series A2' },
-                      { data: [4, 2, 5, 4, 1], stack: 'B', label: 'Series B1' },
-                      { data: [2, 8, 1, 3, 1], stack: 'B', label: 'Series B2' },
-                      { data: [10, 6, 5, 8, 9], label: 'Seriess C1' },
-                    ]}
-                    grid={{ horizontal: true }}
-                  />
+              className="w-full min-h-[481px] hover:shadow-xl rounded-xl mb-[20px] flex flex-col text-[#232323]">
+                <div className="flex min-w-full h-full flex-col items-center justify-center">
+                    <AppointmentDashboard />
                 </div>
-              </motion.div>
+              </motion.div  >
             </section>
           </main>
         </div>

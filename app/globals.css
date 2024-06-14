@@ -66,48 +66,11 @@
     }
   }
 
-  *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  @font-face {
-    font-family: 'aeonik';
-    src: local('aeonik'), url(./fonts/aeonik.otf) format('opentype');
-    /* other formats include: 'woff2', 'truetype, 'opentype',
-                              'embedded-opentype', and 'svg' */
-  }
-  @font-face {
-    font-family: 'prompt';
-    src: local('prompt'), url(./fonts/prompt.ttf) format('truetype');
-    /* other formats include: 'woff2', 'truetype, 'opentype',
-                              'embedded-opentype', and 'svg' */
-  }
-  @font-face {
-    font-family: 'BricolageGrotesque';
-    src: local('prompt'), url(./fonts/BricolageGrotesque.ttf) format('truetype');
-    /* other formats include: 'woff2', 'truetype, 'opentype',
-                              'embedded-opentype', and 'svg' */
-  }
-
-  @layer utilities {
-    .containersection {
-        @apply max-w-[90em] mx-auto;
+  @layer base {
+    * {
+      @apply border-border;
     }
-    .header {
-        @apply w-[35.9375rem] bg-slate-50 ml-auto mr-auto justify-center text-center;
+    body {
+      @apply bg-background text-foreground;
     }
-    .progress-bar {
-        @apply fixed top-0 left-0 right-0 h-[10px] bg-[#4C3DFF] transform origin-left;
-    }
-    /* Custom CSS for SVG hover effect */
-    .hover-svg {
-      fill: black; /* Initial color */
-      transition: fill 0.3s; /* Smooth transition for color change */
-    }
-    .hover-svg:hover {
-      fill: white;
-    }
-
   }
