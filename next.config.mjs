@@ -1,12 +1,20 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
-    transpilePackages: ['@mui/x-charts']
 
-    webpack: (config, { isServer }) => {
-        // Configure the alias
-        config.resolve.alias['@'] = path.resolve(__dirname);
-    
-        // You can also add other custom configurations here
-        return config;
-    }
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename)
+
+const nextConfig = {
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@': path.resolve(__dirname, './'),
+    };
+
+    return config;
+  },
+};
+
 export default nextConfig;
