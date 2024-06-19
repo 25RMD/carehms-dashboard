@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Select } from 'rizzui';
-import cn from '../../app/utils/class-names';
+import cn from '../../utils/class-names';
 import { PiCalendarBlank, PiCaretDownBold } from 'react-icons/pi';
 
 // Define prop types for DropdownAction

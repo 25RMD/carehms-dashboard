@@ -76,15 +76,27 @@
   }
 
   @font-face {
-    font-family: 'aeonik';
-    src: url('/fonts/aeonik.otf') format('opentype');
+    font-family: 'Aeonik';
+    src: url('./fonts/aeonik.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
   }
-
+  
   @font-face {
-    font-family: 'prompt';
-    src: url('/fonts/prompt0.ttf') format('truetype');
+    font-family: 'Prompt';
+    src: url('./fonts/prompt.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
   }
+  
   @font-face {
     font-family: 'BricolageGrotesque';
-    src: url('/fonts/BricolageGrotesque.ttf') format('truetype');
+    src: url('./fonts/BricolageGrotesque.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
   }
+  .placeholder-custom::placeholder {
+    /* Customize the color of the placeholder text here */
+    color: #000000; /* Example: Cool gray color */
+  }
+  

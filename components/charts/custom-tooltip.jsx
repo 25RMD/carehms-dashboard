@@ -1,9 +1,9 @@
 // Inside '../../components/charts/custom-tooltip.js' or 'custom-tooltip.jsx' (adjust file extension as per your setup)
 
 import { Text } from 'rizzui';
-import cn from '../../app/utils/class-names';
-import { addSpacesToCamelCase } from '../../app/utils/add-spaces-to-camel-case';
-import { formatNumber } from '../../app/utils/format-number';
+import cn from '../../utils/class-names';
+import { addSpacesToCamelCase } from '../../utils/add-spaces-to-camel-case';
+import { formatNumber } from '../../utils/format-number';
 import { TooltipProps } from 'recharts';
 
 // Helper function to validate hex color code

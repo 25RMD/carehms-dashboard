@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
 import { Title } from 'rizzui';
-import cn from '../../app/utils/class-names';
+import cn from '../../utils/class-names';
 
 const widgetCardClasses = {
-  base: 'border border-muted bg-gray-0 p-5 dark:bg-gray-50 lg:p-[16px]',
+  base: 'border bg-gray-0 p-5 dark:bg-gray-50 lg:p-[16px]',
   rounded: {
     sm: 'rounded-sm',
     DEFAULT: 'rounded-lg',

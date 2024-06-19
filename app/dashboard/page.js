@@ -1,4 +1,4 @@
-"use client";
+'use client'
 
 import { Switch, Button, Select, Input, Tooltip } from "rizzui";
 import Image from "next/image";
@@ -16,18 +16,137 @@ import Rarrow from '../../public/dashboardIcons/arrow-right.svg';
 import Clock from '../../public/dashboardIcons/clock.svg';
 import Star from '../../public/dashboardIcons/star.svg';
 import Fadedclock from '../../public/dashboardIcons/fadedclock.svg';
+import Cross from '../../public/dashboardIcons/plus.svg';
+
+import PieChart from '../../components/shared/appointments'
+
+import { DropdownMenuCheckboxItemProps } from "@radix-ui/react-dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "@/components/ui/dropdown-menu"
+
 
 import AppointmentDashboard from '../../components/shared/dashboard-chart';
 
+import {
+  MagnifyingGlassIcon,
+  ArrowRightIcon,
+  CurrencyDollarIcon,
+} from "@heroicons/react/24/outline";
+
+import { Payment, columns } from "./columns"
+import { DataTable } from "@/components/ui/data-table"
 
 import { motion } from "framer-motion"
 
 import { SunIcon, MoonIcon } from "@heroicons/react/24/outline";
+import SimpleBar from "simplebar-react";
+import { Plus } from "lucide-react";
+import { useState, useEffect } from "react";
+
+
+
 
 const Dashboard = () => {
+  const [position, setPosition] = useState("bottom");
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    const getTableData = async() => {
+      // Fetch data from your API here.
+      return [
+        {
+          MR: "728ed52f",
+          patientInfo: "pending",
+          visitingID: "pending",
+          gender: "pending",
+          email: "m@example.com",
+          ConsultingDept: "pending",
+          datedCreated: "pending",
+          action: "pending",
+        },
+        {
+          MR: "728ed52f",
+          patientInfo: "pending",
+          visitingID: "pending",
+          gender: "pending",
+          email: "m@example.com",
+          ConsultingDept: "pending",
+          datedCreated: "pending",
+          action: "pending",
+        },
+        {
+          MR: "728ed52f",
+          patientInfo: "pending",
+          visitingID: "pending",
+          gender: "pending",
+          email: "m@example.com",
+          ConsultingDept: "pending",
+          datedCreated: "pending",
+          action: "pending",
+        },
+        {
+          MR: "728ed52f",
+          patientInfo: "pending",
+          visitingID: "pending",
+          gender: "pending",
+          email: "m@example.com",
+          ConsultingDept: "pending",
+          datedCreated: "pending",
+          action: "pending",
+        },
+        {
+          MR: "728ed52f",
+          patientInfo: "pending",
+          visitingID: "pending",
+          gender: "pending",
+          email: "m@example.com",
+          ConsultingDept: "pending",
+          datedCreated: "pending",
+          action: "pending",
+        },
+        {
+          MR: "728ed52f",
+          patientInfo: "pending",
+          visitingID: "pending",
+          gender: "pending",
+          email: "m@example.com",
+          ConsultingDept: "pending",
+          datedCreated: "pending",
+          action: "pending",
+        },
+        {
+          MR: "728ed52f",
+          patientInfo: "pending",
+          visitingID: "pending",
+          gender: "pending",
+          email: "m@example.com",
+          ConsultingDept: "pending",
+          datedCreated: "pending",
+          action: "pending",
+        },
+        // ...
+      ];
+    }      
+
+    const fetchData = async () => {
+      const data = await getTableData()
+      setData(data);
+    }
+
+    fetchData();
+  }, [])
+
   return (
     <>
-      <div className="flex font-[aeonik]">
+      <div className="flex font-[Aeonik]">
         <div className="min-w-[300px] border">
           <div className="h-[104px] flex justify-between items-center border border-r-0 pl-[14px] pr-[14px]">
             <Image src={Logo} height={40} width={150} alt="Logo"  />
@@ -40,13 +159,12 @@ const Dashboard = () => {
               <Image src={Notification} height={40} width={40} alt="Notification" />
             </div>
             <div id="darkmode" className="mr-4">
-              <Switch
-                
+              <Switch 
                 offIcon={<SunIcon className="h-3.5 w-3.5" />}
                 onIcon={<MoonIcon className="h-3 w-3" />}
                 variant="outline"
               />
-            </div>
+            </div>  
             <div id="profile" className="flex items-center">
               <div className="mr-2">
                 <Image src={Avatar} alt="Avatar" width={40} height={40} />
@@ -229,6 +347,116 @@ const Dashboard = () => {
                     <AppointmentDashboard />
                 </div>
               </motion.div  >
+            </section>
+            <section>
+              <motion.div 
+                whileHover={{ scale: 1.02, y:-10}}
+                className="w-full relative min-h-[661px] hover:shadow-xl rounded-xl mb-[20px] flex flex-col text-[#232323] border">
+                <div className="flex items-center p-[20px] justify-between min-h-[77px] border-b border-l-0 border-r-0 border-t-0">
+                  <h1 className="text-[20px] font-semibold">Patients Records Today</h1>
+                  <div className="flex">
+                    <Button variant="outline" className="bg-white border w-[140px] h-[37px] text-[14px] text-[#011307] items-center">
+                      Last 12 Days
+                      <Image src={Cross} className="ml-[13px]" width={14} height={14} alt="cross"/>
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center p-[20px] justify-between min-h-[77px] border-b border-l-0 border-r-0 border-t-0">
+                  <Input
+                    className="w-[280px]"
+                    prefix={<MagnifyingGlassIcon className="ml-[17px] mr-[17px] w-4" />}
+                    placeholder="Search everything today"
+                  />
+                  <div className="flex gap-[12px]">
+                    <div className="flex">
+                      <Button variant="outline" className="bg-white border w-[169px] h-[37px] text-[14px] text-[#011307] items-center">
+                      Select Patient By
+                        <Image src={Cross} className="ml-[13px]" width={14} height={14} alt="cross"/>
+                      </Button>
+                    </div>
+                    <div className="flex">
+                      <Button variant="outline" className="bg-white border w-[103px] h-[37px] text-[14px] text-[#011307] items-center">
+                        Export
+                        <Image src={Cross} className="ml-[13px]" width={14} height={14} alt="cross"/>
+                      </Button>
+                    </div>
+                    <Button rounded="lg" variant="outline" className="bg-[#4C3DFF] w-[118px] h-[37px] text-[14px] text-white items-center">
+                      New Patient
+                    </Button>
+                  </div>
+                </div>
+                <DataTable columns={columns} data={data} />
+                <div className="flex w-full absolute bottom-0 p-[20px] justify-between">
+                  <div className="flex">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline" className="font-semibold">25 Per  Page</Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="w-56">
+                        <DropdownMenuLabel>Columns per page</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
+                          <DropdownMenuRadioItem value="top">30 Per Page</DropdownMenuRadioItem>
+                          <DropdownMenuRadioItem value="bottom">60 Per Page</DropdownMenuRadioItem>
+                          <DropdownMenuRadioItem value="right">90 Per Page</DropdownMenuRadioItem>
+                        </DropdownMenuRadioGroup>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+                  <div className="flex">
+                    <h1 className="text-[14px] mr-[20px]">Displaying Page</h1>
+                    <div className="flex">
+                      <button></button>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </section>
+            <section className="flex  w-full gap-[20px] justify-between">
+              <motion.div 
+                whileHover={{ scale: 1.02, y:-10}}
+                className="relative min-h-[full] p-[24px] w-[480px] border hover:shadow-xl rounded-xl mb-[20px] flex flex-col text-[#232323]">
+                <div className="flex justify-between text-gray-800">
+                  <div className="flex flex-col">
+                    <h1 className="text-[14px] font-semibold">Patient Appointments</h1>
+                    <div className="flex items-center"> 
+                      <h1 className="text-[24px] font-bold">80,020</h1>
+                      <div className="ml-[6px] flex">
+                        <Image height={16} width={16} src={UpTrend} alt="Up trend" />
+                        <p className="ml-1 text-sm font-semibold text-[#069035]">+65% encountered</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className=""><Select className="text-sm" placeholder="Monthly" /></div>
+                  </div>
+                </div>
+                <div>
+                  <PieChart />
+                </div>
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.02, y:-10}}
+                className="min-h-[full] w-[480px] p-[24px] border hover:shadow-xl rounded-xl mb-[20px] flex flex-col text-[#232323]">
+                <div className="flex justify-between text-gray-800">
+                  <div className="flex flex-col">
+                    <h1 className="text-[14px] font-semibold">Patients Visits by Departments</h1>
+                    <div className="flex items-center"> 
+                      <h1 className="text-[24px] font-bold">930</h1>
+                      <div className="ml-[6px] flex">
+                        <Image height={16} width={16} src={UpTrend} alt="Up trend" />
+                        <p className="ml-1 text-sm font-semibold text-[#069035]">+65% encountered</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className=""><Select className="text-sm" placeholder="Today" /></div>
+                  </div>
+                </div>
+                <div>
+                  <PieChart />
+                </div>
+              </motion.div>
             </section>
           </main>
         </div>
