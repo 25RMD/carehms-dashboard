@@ -4,17 +4,9 @@ import SearchBar from '../../../components/shared/searchBar'
 
 
 import PatientCardLink from '@/components/shared/PatientsCardLink';
-import React, { useState, useEffect, useContext} from 'react';
+import React, { useState, useEffect} from 'react';
 import { SearchIcon, UserRoundPlus } from 'lucide-react'; // Assuming direct import
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+
 import Link from 'next/link';
 import Image from 'next/image';
 import care from '../../../public/carelogo.svg'
@@ -22,9 +14,11 @@ import close from '../../../public/close.svg'
 import back from '../../../public/back.svg'
 import Header from '@/components/shared/header';
 
-import Corporate from "../../../public/cardIcons/Corporate.svg";
+import Corporate from "../../../public/cardIcons/corporate.svg";
 import Search from "../../../public/cardIcons/search.svg";
 
+import WCorporate from "../../../public/cardIcons/white/wcorporate.svg";
+import WSearch from "../../../public/cardIcons/white/wsearch.svg";
 
 import { motion } from "framer-motion"
 
@@ -92,11 +86,11 @@ export default function PatientRegistration() {
         </div>
         <div className="flex gap-5">
           <div onClick={() => setModalState(true)}>
-            <PatientCardLink icon={Search} href='' title="Search for an existing Patient" description="Do a seamless health care service from our system and get a percent." />
+            <PatientCardLink icon={Search} AltIcon={WSearch} href='' title="Search for an existing Patient" description="Do a seamless health care service from our system and get a percent." />
           </div>
-          <PatientCardLink icon={Corporate} href='/dashboard/options/new' title="Add New Patient" description="Grab the opportunity to use office HMO, NHIS, Youth service." />
+          <PatientCardLink icon={Corporate} AltIcon={WCorporate} href='/dashboard/options/new' title="Add New Patient" description="Grab the opportunity to use office HMO, NHIS, Youth service." />
         </div>
-        <Modal className='' 
+        <Modal
         rounded="lg"
         customSize="864px"
         isOpen={modalState}

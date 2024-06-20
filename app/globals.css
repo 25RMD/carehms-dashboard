@@ -99,4 +99,18 @@
     /* Customize the color of the placeholder text here */
     color: #000000; /* Example: Cool gray color */
   }
+
+  @layer utilities {
+    .containersection{
+      @apply max-w-[90em] mx-auto
+    }
+    .header{
+      @apply w-[35.9375rem] bg-slate-50 ml-auto mr-auto justify-center text-center
+    }
+  }
   
+  *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }

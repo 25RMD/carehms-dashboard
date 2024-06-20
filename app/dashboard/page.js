@@ -19,6 +19,8 @@ import Fadedclock from '../../public/dashboardIcons/fadedclock.svg';
 import Cross from '../../public/dashboardIcons/plus.svg';
 
 import PieChart from '../../components/shared/appointments'
+import Visits from '../../components/shared/visits'
+
 
 import { DropdownMenuCheckboxItemProps } from "@radix-ui/react-dropdown-menu"
 import {
@@ -51,7 +53,24 @@ import SimpleBar from "simplebar-react";
 import { Plus } from "lucide-react";
 import { useState, useEffect } from "react";
 
+import Woman1 from '@/public/nurses/Woman1.png'
+import Woman2 from '@/public/nurses/Woman2.png'
+import Woman3 from '@/public/nurses/Woman3.png'
+import Man1 from '@/public/nurses/man1.png'
 
+import SlideLogo from '@/public/slideshow/logo.svg'
+import SlideLogowhite from '@/public/slideshow/whitelogo.svg'
+
+import Slide from '@/components/shared/SlideCard.jsx'
+
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 
 const Dashboard = () => {
@@ -153,7 +172,7 @@ const Dashboard = () => {
             <Image src={Sidebarleft} height={20} width={20} alt="Sidebar left" />
           </div>
         </div>
-        <div className="flex flex-col w-full mr-[40px]">
+        <div className="flex flex-col w-full lg:max-w-[1020px] mr-[40px]">
           <header className="flex h-[104px] items-center justify-end p-4 ">
             <div id="notifications" className="mr-4">
               <Image src={Notification} height={40} width={40} alt="Notification" />
@@ -184,7 +203,7 @@ const Dashboard = () => {
             className=" h-[200px] flex justify-between items-center p-[20px] bg-[#5647FF] text-white rounded-xl hover:shadow-2xl">
               <div className="flex flex-col w-[637px]">
                 <p className="text-[20px] font-medium">Welcome,</p>
-                <h1 className="text-[40px] font-bold mb-[8px] font-[BricolageGrotesque]">Erewharighe, Sarah Ebierelayefa</h1>
+                <span className="text-[40px] mb-[8px] font-extrabold font-[BricolageGrotesque]">Erewharighe, Sarah Ebierelayefa</span>
                 <p className="text-[16px]">
                   You are logged in as a Service Administrator to oversee the registration of Out-Patients. We wish you all the best today.
                 </p>
@@ -412,7 +431,7 @@ const Dashboard = () => {
                 </div>
               </motion.div>
             </section>
-            <section className="flex  w-full gap-[20px] justify-between">
+            <section className="flex h-[520px] w-full gap-[20px] justify-between">
               <motion.div 
                 whileHover={{ scale: 1.02, y:-10}}
                 className="relative min-h-[full] p-[24px] w-[480px] border hover:shadow-xl rounded-xl mb-[20px] flex flex-col text-[#232323]">
@@ -431,7 +450,7 @@ const Dashboard = () => {
                     <div className=""><Select className="text-sm" placeholder="Monthly" /></div>
                   </div>
                 </div>
-                <div>
+                <div className="my-auto ml-[-30px]">
                   <PieChart />
                 </div>
               </motion.div>
@@ -453,10 +472,25 @@ const Dashboard = () => {
                     <div className=""><Select className="text-sm" placeholder="Today" /></div>
                   </div>
                 </div>
-                <div>
-                  <PieChart />
+                <div className="flex my-auto">
+                  <Visits />
                 </div>
               </motion.div>
+            </section>
+            <section className="mb-[20px]">
+              <h1 className="font-medium">All available Nurses today</h1>
+              <ScrollArea className="w-full whitespace-nowrap rounded-md">
+                <div className="flex overflow-x-auto gap-[16px]">
+                  <Slide Profile={Woman1} Name="Oluwatobi Fatherson" Specialist="Gynecology" SubSpecialist="Gynecology"/>
+                  <Slide Profile={Man1} Name="Oluwatobi Fatherson" Specialist="Gynecology" SubSpecialist="Gynecology"/>
+                  <Slide Profile={Woman2} Name="Oluwatobi Fatherson" Specialist="Gynecology" SubSpecialist="Gynecology"/>
+                  <Slide Profile={Woman3} Name="Oluwatobi Fatherson" Specialist="Gynecology" SubSpecialist="Gynecology"/>
+                  <Slide Profile={Woman1} Name="Oluwatobi Fatherson" Specialist="Gynecology" SubSpecialist="Gynecology"/>
+                  <Slide Profile={Woman1} Name="Oluwatobi Fatherson" Specialist="Gynecology" SubSpecialist="Gynecology"/>
+                  <Slide Profile={Woman1} Name="Oluwatobi Fatherson" Specialist="Gynecology" SubSpecialist="Gynecology"/>
+                </div>
+              <ScrollBar color="#232323" orientation="horizontal" />
+              </ScrollArea>
             </section>
           </main>
         </div>
@@ -466,3 +500,6 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+
+
+// TO DO: tooltip, table label transparent bg, entire table

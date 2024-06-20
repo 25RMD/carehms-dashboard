@@ -93,7 +93,7 @@ function page() {
   }
 
   return (
-    <main className="container flex flex-col h-screen justify-center font-[aeonik] tracking-wide">
+    <main className="container flex flex-col  justify-center font-[aeonik] tracking-wide">
       <header className="header">
         <div className="mt-[4.25rem]  flex justify-center">
           <Image src={logoPath} alt="logo" />

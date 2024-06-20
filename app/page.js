@@ -4,7 +4,7 @@ import { Input } from "rizzui";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import Image from 'next/image';
-import womanImage from "../public/woman1.jpg";
+import womanImage from "../public/woman.jpg";
 import logo from "../public/logo.svg";
 import { Password } from "rizzui";
 import * as yup from 'yup';

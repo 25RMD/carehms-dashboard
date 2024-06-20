@@ -51,7 +51,7 @@ export default function Patients({ className }) {
   }
 
   return (
-    <div className="flex h-full items-center gap-4 @sm:flex">
+    <div className="flex h-full items-center justify-center gap-4">
       <div className="relative h-[300px] w-full after:absolute after:inset-1/2 after:h-20 after:w-20 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:border after:border-dashed after:border-gray-300 @sm:w-3/5 @sm:py-3 rtl:after:translate-x-1/2">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart className="w-20 [&_.recharts-layer:focus]:outline-none [&_.recharts-sector:focus]:outline-none dark:[&_.recharts-text.recharts-label]:first-of-type:fill-white">

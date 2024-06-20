@@ -17,23 +17,22 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import Image from "next/image";
-import care from "../../../../public/carelogo.svg";
-import close from "../../../../public/close.svg";
-import back from "../../../../public/back.svg";
+import care from "@/public/carelogo.svg";
+import close from "@/public/close.svg";
+import back from "@/public/back.svg";
 import Header from "@/components/shared/header";
 
-import Corporate from "../../../../public/cardIcons/Corporate.svg";
-import Emergency from "../../../../public/cardIcons/Emergency.svg";
-import Family from "../../../../public/cardIcons/Family.svg";
-import Legal from "../../../../public/cardIcons/Legal.svg";
-import Private from "../../../../public/cardIcons/Private.svg";
+import Corporate from "@/public/cardIcons/corporate.svg";
+import Emergency from "@/public/cardIcons/Emergency.svg";
+import Family from "@/public/cardIcons/family.svg";
+import Legal from "@/public/cardIcons/Legal.svg";
+import Private from "@/public/cardIcons/Private.svg";
 
-import wCorporate from "../../../../public/cardIcons/white/Corporate.svg";
-import wEmergency from "../../../../public/cardIcons/white/Emergency.svg";
-import wFamily from "../../../../public/cardIcons/white/Family.svg";
-import wLegal from "../../../../public/cardIcons/white/Legal.svg";
-import wPrivate from "../../../../public/cardIcons/white/Private.svg";
-
+import WCorporate from "@/public/cardIcons/white/wcorporate.svg";
+import WEmergency from "@/public/cardIcons/white/wEmergency.svg";
+import WFamily from "@/public/cardIcons/white/wfamily.svg";
+import WLegal from "@/public/cardIcons/white/wLegal.svg";
+import WPrivate from "@/public/cardIcons/white/wPrivate.svg";
 
 
 
@@ -49,9 +48,6 @@ export default function PatientRegistration() {
     };
 
     const [isHovered, setIsHovered] = useState(false);
-    const CorporateIcon = Corporate; // Import your Corporate icon component
-    const OtherIcon = wCorporate;
-
     return (
         <div>
             <div className="">
@@ -84,19 +80,22 @@ export default function PatientRegistration() {
                         onMouseLeave={() => setIsHovered(false)}
                         >
                             <PatientCardLink
-                                icon={wCorporate}
+                                icon={Corporate}
+                                AltIcon={WCorporate}
                                 href="/dashboard/login"
                                 title="Corporate"
                                 description="Grab the opportunity to use office HMO, NHIS, Youth service"
                             />
                             <PatientCardLink
-                                icon={wFamily}
+                                icon={Family}
+                                AltIcon={WFamily}
                                 href="/dashboard/login"
                                 title="Family"
                                 description="Get the family account details to use the service with less offer"
                             />
                             <PatientCardLink
                                 icon={Private}
+                                AltIcon={WPrivate}
                                 href="/dashboard/login"
                                 title="Private"
                                 description="Do a seamless health care service from our system and get a percent."
@@ -105,6 +104,7 @@ export default function PatientRegistration() {
                         <div className="flex mt-[20px] mb-[20px] gap-5">
                             <PatientCardLink
                                 icon={Emergency}
+                                AltIcon={WEmergency}
                                 href="/dashboard/login"
                                 title="Emergency Patient"
                                 description="A patient who has been rescued by good individuals(s) on a bad condition due to accident unable to recognize anyone."
@@ -112,6 +112,7 @@ export default function PatientRegistration() {
                             <DialogTrigger asChild>
                                 <PatientCardLink
                                     icon={Legal}
+                                    AltIcon={WLegal}
                                     href="/dashboard/login"
                                     title="Medical Legal Case"
                                     description="This could be a situation where the patient has been robbed, killed, shot etc and need urgent attendance."
