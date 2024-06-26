@@ -1,5 +1,3 @@
-// Inside '../../components/charts/custom-tooltip.js' or 'custom-tooltip.jsx' (adjust file extension as per your setup)
-
 import { Text } from 'rizzui';
 import cn from '../../utils/class-names';
 import { addSpacesToCamelCase } from '../../utils/add-spaces-to-camel-case';
@@ -27,11 +25,11 @@ function CustomTooltip({
   return (
     <div
       className={cn(
-        'rounded-md border border-gray-300 bg-gray-0 shadow-2xl dark:bg-gray-100',
+        'rounded-md border border-gray-300 bg-white shadow-2xl dark:bg-gray-100',
         className
       )}
     >
-      <Text className="label mb-0.5 block bg-gray-100 p-2 px-2.5 text-center font-lexend text-xs font-semibold capitalize text-gray-600 dark:bg-gray-200/60 dark:text-gray-700">
+      <Text className="label mb-0.5 block bg-white p-2 px-2.5 text-center font-lexend text-xs font-semibold capitalize text-gray-600 dark:bg-gray-200/60 dark:text-gray-700">
         {label}
       </Text>
       <div className="px-3 py-1.5 text-xs">
@@ -71,3 +69,4 @@ function CustomTooltip({
 }
 
 export default CustomTooltip;
+  

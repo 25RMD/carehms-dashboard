@@ -14,7 +14,7 @@ export default function SlideCard ({Profile, Name, Specialist, SubSpecialist }){
   return (
     <div>
         <motion.div 
-        whileHover={{ scale: 1.02, y:-10}}
+        whileHover={{ scale: 1.02, y:-13}}
         className="flex h-[405px] w-[250px] mb-[20px] mt-[20px] relative text-[#232323] rounded-3xl justify-center border hover:shadow-black hover:border-none hover:shadow-2xl hover:bg-[#5647FF]  overflow-hidden group">               
             <motion.div className="absolute top-[15px] flex justify-center bg-transparent">
                 <Image src={SlideLogo} alt="logo" width={136} height={32} className="absolute transition-opacity duration-200 ease-in-out group-hover:opacity-0"/>

@@ -114,7 +114,7 @@ export default function TotalAppointment({ className }) {
             />
         </div>
       }
-      className={cn('h-full w-full bg-gradient-to-r from-pink-100 to-pink-50', className)}
+      className={cn('h-full w-full bg-gradient-to-t from-pink-100 to-white', className)}
     >
       <div className="mb-4 mt-1 flex items-center gap-2">
         <Title as="h2" className="font-inter font-bold">
@@ -208,8 +208,6 @@ function CustomizedLabel({ x, y, width, height, value }) {
         height={20}
         rx={radius}
         fill="white"
-        stroke="currentColor"
-        strokeWidth={0.5}
         opacity={0.9} // Slightly transparent to blend with background
       />
       <text
