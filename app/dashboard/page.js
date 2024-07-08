@@ -43,14 +43,13 @@ import {
   CurrencyDollarIcon,
 } from "@heroicons/react/24/outline";
 
-import { Payment, columns } from "./columns"
-import { DataTable } from "@/components/ui/data-table"
 
 import { motion } from "framer-motion"
 
 import { SunIcon, MoonIcon } from "@heroicons/react/24/outline";
 import SimpleBar from "simplebar-react";
 import { Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 
 import Woman1 from '@/public/nurses/Woman1.png'
@@ -61,7 +60,7 @@ import Man1 from '@/public/nurses/man1.png'
 import SlideLogo from '@/public/slideshow/logo.svg'
 import SlideLogowhite from '@/public/slideshow/whitelogo.svg'
 
-import Slide from '@/components/shared/SlideCard.jsx'
+import Slide from '@/components/shared/dashboard/SlideCard.jsx'
 import HeaderLabel from '@/components/shared/dashboard/HeaderLabel.jsx'
 import InfoBar from '@/components/shared/dashboard/InfoBar.jsx'
 import DataCardSm from '@/components/shared/dashboard/DataCardSm.jsx'
@@ -70,6 +69,7 @@ import RecentRegistration from '@/components/shared/dashboard/RecentRegistration
 import PatientAppointments from '@/components/shared/dashboard/Patient-Appointments.jsx'
 import PatientVisits from '@/components/shared/dashboard/Patient-Visits.jsx'
 import SideBar from '@/components/shared/dashboard/sidebar.jsx'
+import DataTable from '@/components/shared/dashboard/table.jsx'
 
 
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
@@ -240,36 +240,12 @@ const Dashboard = () => {
                     </Button>
                   </div>
                 </div>
-                <div className="flex items-center p-[20px] justify-between min-h-[77px] border-b border-l-0 border-r-0 border-t-0">
-                  <Input
-                    className="w-[280px]"
-                    prefix={<MagnifyingGlassIcon className="ml-[17px] mr-[17px] w-4" />}
-                    placeholder="Search everything today"
-                  />
-                  <div className="flex gap-[12px]">
-                    <div className="flex">
-                      <Button variant="outline" className="bg-white border w-[169px] h-[37px] text-[14px] text-[#011307] items-center">
-                      Select Patient By
-                        <Image src={Cross} className="ml-[13px]" width={14} height={14} alt="cross"/>
-                      </Button>
-                    </div>
-                    <div className="flex">
-                      <Button variant="outline" className="bg-white border w-[103px] h-[37px] text-[14px] text-[#011307] items-center">
-                        Export
-                        <Image src={Cross} className="ml-[13px]" width={14} height={14} alt="cross"/>
-                      </Button>
-                    </div>
-                    <Button rounded="lg" variant="outline" className="bg-[#4C3DFF] w-[118px] h-[37px] text-[14px] text-white items-center">
-                      New Patient
-                    </Button>
-                  </div>
-                </div>
-                <DataTable columns={columns} data={data} className="border-l-0 border-r-0" />
-                <div className="flex w-full absolute bottom-0 p-[20px] justify-between">
+                <DataTable />
+                <div className="flex w-full bottom-0 p-[20px] justify-between items-center">
                   <div className="flex">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="outline" className="font-semibold" rounded="pill">25 Per  Page</Button>
+                        <Button  className="text-black bg-transparent hover:bg-inherit">25<span className="ml-2 text-gray-400">Per Page</span><ChevronDown className="w-[16px] h-[16px] ml-2"/></Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="w-56">
                         <DropdownMenuLabel>Columns per page</DropdownMenuLabel>
