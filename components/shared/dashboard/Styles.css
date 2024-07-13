@@ -1,0 +1,4 @@
+.custom-checkbox:checked {
+  /* Your desired background color here */
+  background-color: lightgreen;
+}

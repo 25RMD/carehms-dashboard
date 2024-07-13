@@ -191,7 +191,7 @@ const Dashboard = () => {
           <SideBar />
         <div className=" flex flex-col w-full max-w-[1048px] ml-[300px]">
           <div className="sticky top-0 z-50">
-            <div className="flex h-[104px] items-center p-4 justify-end relative bg-white mr-0">
+            <div className="flex h-[104px] items-center p-4 justify-end relative bg-white bg-opacity-90 mr-0">
               <div className=""></div>
               <InfoBar Name="Erewharighe, Sarah Ebierelayefa" Email="sarah.ebiere@gmail.com" />
             </div>
@@ -241,30 +241,6 @@ const Dashboard = () => {
                   </div>
                 </div>
                 <DataTable />
-                <div className="flex w-full bottom-0 p-[20px] justify-between items-center">
-                  <div className="flex">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button  className="text-black bg-transparent hover:bg-inherit">25<span className="ml-2 text-gray-400">Per Page</span><ChevronDown className="w-[16px] h-[16px] ml-2"/></Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent className="w-56">
-                        <DropdownMenuLabel>Columns per page</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
-                          <DropdownMenuRadioItem value="top">30 Per Page</DropdownMenuRadioItem>
-                          <DropdownMenuRadioItem value="bottom">60 Per Page</DropdownMenuRadioItem>
-                          <DropdownMenuRadioItem value="right">90 Per Page</DropdownMenuRadioItem>
-                        </DropdownMenuRadioGroup>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                  <div className="flex">
-                    <h1 className="text-[14px] mr-[20px]">Displaying Page</h1>
-                    <div className="flex">
-                      <button></button>
-                    </div>
-                  </div>
-                </div>
               </motion.div>
             </section>
             <section className="flex w-full gap-[20px] justify-between">

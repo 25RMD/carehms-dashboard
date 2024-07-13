@@ -13,6 +13,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
+  getFilteredSelectedRowModel,
 } from "@tanstack/react-table";
 
 import { createPortal } from 'react-dom';
@@ -24,7 +25,7 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 
-import { ArrowUpDown, ChevronDown, MoreHorizontal } from "lucide-react";
+import { ArrowUpDown, ChevronDown, MoreHorizontal, MoreVertical } from "lucide-react";
 
 import {
   Dialog,
@@ -37,16 +38,16 @@ import {
 
 import Image from "next/image";
 
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
@@ -64,10 +65,31 @@ import {
   CurrencyDollarIcon,
 } from "@heroicons/react/24/outline";
 
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  DoubleArrowLeftIcon,
+  DoubleArrowRightIcon,
+} from "@radix-ui/react-icons";
+
+
+
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  } from "@/components/ui/select";
+
 import Cross from '@/public/dashboardIcons/plus.svg';
 import Avatar from '@/public/dashboardIcons/avatar.png';
 import FileIcon from '@/public/dashboardIcons/file.svg';
 import PopupCard from '@/components/shared/dashboard/Pop.jsx';
+
+
+import './Styles.css';
 
   const data = [
     {
@@ -82,7 +104,7 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
       action: "pending",
     },
     {
-      MR: "728ed52f",
+      MR: "728ed52",
       patientInfo: "pending2",
       visitID: "pending",
       opType: "pending",
@@ -93,7 +115,7 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
       action: "pending",
     },
     {
-      MR: "728ed52f",
+      MR: "728ed5",
       patientInfo: "pending3",
       visitID: "pending",
       opType: "pending",
@@ -104,7 +126,7 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
       action: "pending",
     },
     {
-      MR: "728ed52f",
+      MR: "728ed",
       patientInfo: "pending",
       visitID: "pending",
       opType: "pending",
@@ -115,7 +137,7 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
       action: "pending",
     },
     {
-      MR: "728ed52f",
+      MR: "728e",
       patientInfo: "pending",
       visitID: "pending",
       opType: "pending",
@@ -128,158 +150,157 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
     
   ];
 
-  const columns = [
-    {
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() && "indeterminate")
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    },
-    {
-      accessorKey: "MR",
-      header: "Mr. No",
-      cell: ({ row }) => (
-        <div className="capitalize">{row.getValue("MR")}</div>
-      ),
-    },
-    {
-      accessorKey: "patientInfo",
-      header: ({ column }) => {
-        return (
-          <Button
-            className="p-0 m-0 text-[13px]"
-            variant="ghost"
-            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          >
-          Patient full name & Photo
-            <ArrowUpDown className="ml-2 h-4 w-4" />
-          </Button>
-        );
-      },
-      cell: ({ row }) => 
-      <div className="lowercase flex items-center">
-        <Image src={Avatar}/>
-        <div className="flex flex-col ml-2 max-w-fit">
-          {row.getValue("patientInfo")}
-        </div>
-      </div>
-    },
-    {
-      accessorKey: "visitID",
-      header: ({ column }) => {
-        return (
-          <Button
-            className="p-0 text-[13px]"
-            variant="ghost"
-            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          >
-            Visit ID
-            <ArrowUpDown className="ml-2 h-4 w-4" />
-          </Button>
-        );
-      },
-      cell: ({ row }) => <div className="lowercase">{row.getValue("visitID")}</div>,
-    },
-    {
-      accessorKey: "opType",
-      header: "OP Type",
-      cell: ({ row }) => (
-        <div className="capitalize">{row.getValue("opType")}</div>
-      ),
-    },
-    {
-      accessorKey: "gender",
-      header: "Gender",
-      cell: ({ row }) => (
-        <div className="capitalize">{row.getValue("gender")}</div>
-      ),
-    },
-    {
-      accessorKey: "availableDoctors",
-      header: ({ column }) => {
-        return (
-          <Button
-            className="p-0 text-[14px]"
-            variant="ghost"
-            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          >
-            Visiting Doctor on sit
-            <ArrowUpDown className="ml-2 h-4 w-4" />
-          </Button>
-        );
-      },
-      cell: ({ row }) => 
-      <div className="lowercase flex items-center">
-        <Image src={Avatar}/>
-        <div className="flex flex-col ml-2">
-          {row.getValue("patientInfo")}
-        </div>
-      </div>
-    },
-    {
-      accessorKey: "visitDept",
-      header: "Visit Dept.",
-      cell: ({ row }) => (
-        <div className="capitalize">{row.getValue("visitDept")}</div>
-      ),
-    },
-    {
-      accessorKey: "dateCreated",
-      header: "Registered",
-      cell: ({ row }) => (
-        <div className="capitalize">{row.getValue("dateCreated")}</div>
-      ),
-    },
-    {
-      id: "actions",
-      header: "Actions",
-      enableHiding: false,
-      cell: ({ row }) => {
-        const [isPopupVisible, setIsPopupVisible] = useState(false);
-  
-        const togglePopup = () => {
-          setIsPopupVisible(!isPopupVisible);
-        };
-  
-        return (
-          <div className="relative">
-            <Button variant="ghost" className="h-8 w-8 p-0" onClick={togglePopup}>
-              <span className="sr-only">Open menu</span>
-              <MoreHorizontal className="h-4 w-4" />
-            </Button>
-            {isPopupVisible && (
-              <div className="absolute top-0 left-0 z-50">
-                <PopupCard closePopup={togglePopup} isVisible={true} />
-              </div>
-            )}
-          </div>
-        );
-      },
-    },
-  ];
-
 
   export default function DataTableDemo() {
     const [sorting, setSorting] = useState([]);
     const [columnFilters, setColumnFilters] = useState([]);
     const [columnVisibility, setColumnVisibility] = useState({});
     const [rowSelection, setRowSelection] = useState({});
+    const [position, setPosition] = useState("bottom");
+
+    const columns = [
+      {
+        id: "select",
+        header: ({ table }) => (
+          <Checkbox
+            checked={
+              table.getIsAllPageRowsSelected() ||
+              (table.getIsSomePageRowsSelected() && "indeterminate")
+            }
+            onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+            aria-label="Select all"
+          />
+        ),
+        cell: ({ row }) => (
+          <Checkbox
+            className="custom-checkbox"
+            checked={row.getIsSelected()}
+            onCheckedChange={(value) => row.toggleSelected(!!value)}
+            aria-label="Select row"
+          />
+        ),
+        enableSorting: false,
+        enableHiding: false,
+      },
+      {
+        accessorKey: "MR",
+        header: "MR. No",
+        cell: ({ row }) => (
+          <div className="capitalize">{row.getValue("MR")}</div>
+        ),
+      },
+      {
+        accessorKey: "patientInfo",
+        header: ({ column }) => {
+          return (
+            <Button
+              className="p-0 m-0 text-[14px]"
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+            Patient full name & Photo
+            </Button>
+          );
+        },
+        cell: ({ row }) => 
+        <div className="lowercase flex items-center">
+          <Image src={Avatar}/>
+          <div className="flex flex-col ml-2 max-w-fit">
+            {row.getValue("patientInfo")}
+          </div>
+        </div>
+      },
+      {
+        accessorKey: "visitID",
+        header: ({ column }) => {
+          return (
+            <Button
+              className="p-0 text-[14px]"
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+              Visit ID
+            </Button>
+          );
+        },
+        cell: ({ row }) => <div className="lowercase">{row.getValue("visitID")}</div>,
+      },
+      {
+        accessorKey: "opType",
+        header: "OP Type",
+        cell: ({ row }) => (
+          <div className="capitalize w-[80px]">{row.getValue("opType")}</div>
+        ),
+      },
+      {
+        accessorKey: "gender",
+        header: "Gender",
+        cell: ({ row }) => (
+          <div className="capitalize">{row.getValue("gender")}</div>
+        ),
+      },
+      {
+        accessorKey: "availableDoctors",
+        header: ({ column }) => {
+          return (
+            <Button
+              className="p-0 text-[14px]"
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+              Visiting Doctor on sit
+            </Button>
+          );
+        },
+        cell: ({ row }) => 
+        <div className="lowercase flex items-center">
+          <Image src={Avatar}/>
+          <div className="flex flex-col ml-2">
+            {row.getValue("patientInfo")}
+          </div>
+        </div>
+      },
+      {
+        accessorKey: "visitDept",
+        header: "Visit Dept.",
+        cell: ({ row }) => (
+          <div className="capitalize w-[80px]">{row.getValue("visitDept")}</div>
+        ),
+      },
+      {
+        accessorKey: "dateCreated",
+        header: "Registered",
+        cell: ({ row }) => (
+          <div className="capitalize">{row.getValue("dateCreated")}</div>
+        ),
+      },
+      {
+        id: "actions",
+        header: "Actions",
+        enableHiding: false,
+        cell: ({ row }) => {
+          const [isPopupVisible, setIsPopupVisible] = useState(false);
+    
+          const togglePopup = () => {
+            setIsPopupVisible(!isPopupVisible);
+          };
+    
+          return (
+            <div className="relative ">
+              <Button variant="ghost" className="h-8 w-8 p-0" onClick={togglePopup}>
+                <span className="sr-only">Open menu</span>
+                <MoreVertical className="h-4 w-4" />
+              </Button>
+              {isPopupVisible && (
+                <div className="absolute top-0 left-0 z-50">
+                  <PopupCard closePopup={togglePopup} isVisible={true} />
+                </div>
+              )}
+            </div>
+          );
+        },
+      },
+    ];
   
     const table = useReactTable({
       data,
@@ -328,14 +349,14 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
             </Button>
           </div>
         </div>
-        <div className="">
-          <Table className="border-l-0 border-r-0 ">
+        <div className="overflow-x-auto">
+          <Table className="w-full border-l-0 border-r-0">
             <TableHeader className="bg-[#F5F5F5] text-left text-black font-bold">
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id} className="">
                   {headerGroup.headers.map((header) => {
                     return (
-                      <TableHead key={header.id} className="text-[14px] ">
+                      <TableHead key={header.id} className="text-[14px]">
                         {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                       </TableHead>
                     );
@@ -363,6 +384,78 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
               )}
             </TableBody>
           </Table>
+        </div>
+        <div className="flex w-full bottom-0 p-[20px] justify-between items-center">
+          <div className="flex items-center justify-between w-full px-2">
+            <div className="flex-1 text-sm text-muted-foreground">
+                {table.getFilteredSelectedRowModel().rows.length} of{" "}
+                {table.getFilteredRowModel().rows.length} row(s) selected.
+            </div>
+            <div className="flex items-center space-x-6 lg:space-x-8">
+              <div className="flex items-center space-x-2">
+                <p className="text-sm font-medium">Rows per page</p>
+                <Select
+                    value={`${table.getState().pagination.pageSize}`}
+                    onValueChange={(value) => {
+                    table.setPageSize(Number(value));
+                    }}
+                >
+                    <SelectTrigger className="h-8 w-[70px]">
+                    <SelectValue placeholder={table.getState().pagination.pageSize} />
+                    </SelectTrigger>
+                    <SelectContent side="top">
+                    {[10, 20, 30, 40, 50].map((pageSize) => (
+                        <SelectItem key={pageSize} value={`${pageSize}`}>
+                        {pageSize}
+                        </SelectItem>
+                    ))}
+                    </SelectContent>
+                </Select>
+              </div>
+              <div className="flex w-[100px] items-center justify-center text-sm font-medium">
+                Page {table.getState().pagination.pageIndex + 1} of{" "}
+                {table.getPageCount()}
+              </div>
+              <div className="flex items-center space-x-2">
+                <Button
+                    variant="outline"
+                    className="hidden h-8 w-8 p-0 lg:flex"
+                    onClick={() => table.setPageIndex(0)}
+                    disabled={!table.getCanPreviousPage()}
+                >
+                    <span className="sr-only">Go to first page</span>
+                    <DoubleArrowLeftIcon className="h-4 w-4" />
+                </Button>
+                <Button
+                    variant="outline"
+                    className="h-8 w-8 p-0"
+                    onClick={() => table.previousPage()}
+                    disabled={!table.getCanPreviousPage()}
+                >
+                    <span className="sr-only">Go to previous page</span>
+                    <ChevronLeftIcon className="h-4 w-4" />
+                </Button>
+                <Button
+                    variant="outline"
+                    className="h-8 w-8 p-0"
+                    onClick={() => table.nextPage()}
+                    disabled={!table.getCanNextPage()}
+                >
+                    <span className="sr-only">Go to next page</span>
+                    <ChevronRightIcon className="h-4 w-4" />
+                </Button>
+                <Button
+                    variant="outline"
+                    className="hidden h-8 w-8 p-0 lg:flex"
+                    onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                    disabled={!table.getCanNextPage()}
+                >
+                    <span className="sr-only">Go to last page</span>
+                    <DoubleArrowRightIcon className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     );

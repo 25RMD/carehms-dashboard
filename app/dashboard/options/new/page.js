@@ -101,24 +101,6 @@ export default function PatientRegistration() {
                                 description="Do a seamless health care service from our system and get a percent."
                             />
                         </div>
-                        <div className="flex mt-[20px] mb-[20px] gap-5">
-                            <PatientCardLink
-                                icon={Emergency}
-                                AltIcon={WEmergency}
-                                href="/dashboard/login"
-                                title="Emergency Patient"
-                                description="A patient who has been rescued by good individuals(s) on a bad condition due to accident unable to recognize anyone."
-                            />
-                            <DialogTrigger asChild>
-                                <PatientCardLink
-                                    icon={Legal}
-                                    AltIcon={WLegal}
-                                    href="/dashboard/login"
-                                    title="Medical Legal Case"
-                                    description="This could be a situation where the patient has been robbed, killed, shot etc and need urgent attendance."
-                                />
-                            </DialogTrigger>
-                        </div>
                     </Dialog>
                 </div>
             </div>

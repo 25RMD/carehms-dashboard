@@ -112,15 +112,15 @@ function page() {
           {validator === true ? (
             <>
               <div className="grid w-full items-center gap-1.5 mt-[32px]">
-                <div className="flex justify-between">
-                  <Label htmlFor="email">Hospital name</Label>
+                <div className="flex justify-between text-green-700">
+                  <Label htmlFor="email" className="font-extrabold">Hospital name</Label>
                 </div>
-                <Input id="userId" rounded="lg" placeholder="Enter your username" variant="outline" size="lg" error={isValid ? "This field is required." : null} {...register('userId')} />
+                <Input id="userId" rounded="lg" placeholder="Enter Hospital Name" variant="outline" size="lg" error={isValid ? "This field is required." : null} {...register('userId')} />
                 <p className="error text-[13px] text-red">{errors.userId?.message}</p>
               </div>
               <div className="flex flex-col w-full gap-1.5 mt-[32px]">
-                <div className="flex justify-between font-extrabold">
-                  <Label htmlFor="phone">What's your phone number</Label>
+                <div className="flex justify-between ">
+                  <Label htmlFor="phone" className="font-extrabold">What's your phone number</Label>
                   <p className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                     <button type="button" onClick={loadEmail} className="text-[#4C3DFF] text-sm hover:text-[#261ED4]">
                       Use username
@@ -157,15 +157,15 @@ function page() {
           ) : (
             <div>
               <div className="grid w-full items-center gap-1.5 mt-[32px]">
-                <div className="flex justify-between">
-                  <Label htmlFor="email">Hospital name</Label>
+                <div className="flex justify-between ">
+                  <Label htmlFor="email" className="font-extrabold">Hospital name</Label>
                 </div>
-                <Input id="userId" rounded="lg" placeholder="Enter your username" variant="outline" size ="lg" error={isValid ? "This field is required." : null} {...register('userId')}/>
+                <Input id="userId" className="" rounded="lg" placeholder="Enter Hospital Name" variant="outline" size ="lg" error={isValid ? "This field is required." : null} {...register('userId')}/>
                 <p className="error text-[13px] text-red">{errors.userId?.message}</p>
               </div>
               <div className="grid w-full items-center gap-1.5 mt-[32px]">
                 <div className="flex justify-between">
-                  <Label htmlFor="email">What's your username </Label>
+                  <Label htmlFor="email" className="font-extrabold">What's your username </Label>
                   <p className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                     <button type="button" onClick={loadPhone} className="text-[#4C3DFF] text-sm hover:text-[#261ED4]">
                       Use Phone Number
@@ -181,6 +181,7 @@ function page() {
           <div className="grid w-full items-center gap-1.5 mt-[20px] font-light">
             <Password
               label="Provide your password"
+              labelClassName="font-extrabold"
               placeholder="*******"
               size="lg"
               variant="outline"

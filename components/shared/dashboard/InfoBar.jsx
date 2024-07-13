@@ -11,6 +11,7 @@ import Notification from '@/public/dashboardIcons/notification.svg';
 
 
 
+
 export default function InfoBar ({Name, Email}){
   return (
     <>
@@ -18,7 +19,8 @@ export default function InfoBar ({Name, Email}){
             <Image src={Notification} height={40} width={40} alt="Notification" />
         </div>
         <div id="darkmode" className="mr-4">
-            <Switch 
+            <Switch
+             
             offIcon={<SunIcon className="h-3.5 w-3.5" />}
             onIcon={<MoonIcon className="h-3 w-3" />}
             variant="outline"

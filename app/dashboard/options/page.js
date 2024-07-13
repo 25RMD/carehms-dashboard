@@ -34,7 +34,7 @@ import { MyContext } from '../../../components/shared/searchBar';
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://192.168.2.24:8080/health-service/api',
+  baseURL: 'http://192.168.2.24:8080/health-service/a pi',
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
@@ -98,8 +98,8 @@ export default function PatientRegistration() {
         >
           <div className="max-w-[800px] min-w-[200px] flex flex-col justify-center items-center bg-white pt-[48px] pb-[48px] pl-[32px] pr-[32px] m-auto mb-[16px]">
             <div className='flex flex-col text-center w-[800px]'>
-              <h1 className='text-[28px] font-[BricolageGrotesque] font-bold'>Search Existing Patient</h1>
-              <p className='text-[14px] font-[aeonik] font-extralight text-gray-600'>Tell us the category the patient falls into to continue registration</p>
+              <h1 className='text-[28px] font-[BricolageGrotesque] text-black font-bold'>Search Existing Patient</h1>
+              <p className='text-[14px] font-[aeonik] font-extralight text-black'>Tell us the category the patient falls into to continue registration</p>
               <div>
                 <motion.div className='w-full mt-[48px]'
                     initial={{ y: 30 }}
