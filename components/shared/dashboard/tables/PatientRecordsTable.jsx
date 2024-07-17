@@ -89,7 +89,6 @@ import FileIcon from '@/public/dashboardIcons/file.svg';
 import PopupCard from '@/components/shared/dashboard/Pop.jsx';
 
 
-import './Styles.css';
 
   const data = [
     {

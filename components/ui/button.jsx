@@ -19,6 +19,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         health: "bg-[#4C3DFF] text-primary-foreground hover:bg-[#261ED4] shadow-lg",
+        table: "bg-primary rounded-full text-primary-foreground hover:bg-primary/90",
 
       },
       size: {

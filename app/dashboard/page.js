@@ -69,7 +69,7 @@ import RecentRegistration from '@/components/shared/dashboard/RecentRegistration
 import PatientAppointments from '@/components/shared/dashboard/Patient-Appointments.jsx'
 import PatientVisits from '@/components/shared/dashboard/Patient-Visits.jsx'
 import SideBar from '@/components/shared/dashboard/sidebar.jsx'
-import DataTable from '@/components/shared/dashboard/table.jsx'
+import DataTable from '@/components/shared/dashboard/tables/AwaitingBillingTable.jsx'
 
 
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
