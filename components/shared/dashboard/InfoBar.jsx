@@ -20,8 +20,7 @@ export default function InfoBar ({Name, Email}){
         </div>
         <div id="darkmode" className="mr-4">
             <Switch
-             
-            offIcon={<SunIcon className="h-3.5 w-3.5" />}
+            offIcon={<SunIcon className="h-3.5 w-3.5 " />}
             onIcon={<MoonIcon className="h-3 w-3" />}
             variant="outline"
             />

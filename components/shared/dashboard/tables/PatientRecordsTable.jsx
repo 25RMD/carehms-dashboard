@@ -135,18 +135,6 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
       dateCreated: "pending",
       action: "pending",
     },
-    {
-      MR: "728e",
-      patientInfo: "pending",
-      visitID: "pending",
-      opType: "pending",
-      gender: "pending",
-      availableDoctors: "pending",
-      visitDept: "pending",
-      dateCreated: "pending",
-      action: "pending",
-    },
-    
   ];
 
 
@@ -193,11 +181,11 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
         header: ({ column }) => {
           return (
             <Button
-              className="p-0 m-0 text-[14px]"
+              className="p-0 m-0 text-[14px] font-semibold"
               variant="ghost"
               onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             >
-            Patient full name & Photo
+            Patient Information
             </Button>
           );
         },
@@ -214,7 +202,7 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
         header: ({ column }) => {
           return (
             <Button
-              className="p-0 text-[14px]"
+              className="p-0 text-[14px] font-semibold"
               variant="ghost"
               onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             >
@@ -243,7 +231,7 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
         header: ({ column }) => {
           return (
             <Button
-              className="p-0 text-[14px]"
+              className="p-0 text-[14px] font-semibold"
               variant="ghost"
               onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             >
@@ -349,8 +337,8 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
           </div>
         </div>
         <div className="overflow-x-auto">
-          <Table className="w-full border-l-0 border-r-0">
-            <TableHeader className="bg-[#F5F5F5] text-left text-black font-bold">
+          <Table className="w-full border-0">
+            <TableHeader className="bg-[#FAFAFA] text-left text-black font-bold border-b-0">
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id} className="">
                   {headerGroup.headers.map((header) => {
@@ -363,10 +351,10 @@ import PopupCard from '@/components/shared/dashboard/Pop.jsx';
                 </TableRow>
               ))}
             </TableHeader>
-            <TableBody>
+            <TableBody className="border-0">
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="h-[56px]">
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="">
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id} className="truncate text-sm">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

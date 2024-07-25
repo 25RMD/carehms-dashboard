@@ -69,7 +69,9 @@ import RecentRegistration from '@/components/shared/dashboard/RecentRegistration
 import PatientAppointments from '@/components/shared/dashboard/Patient-Appointments.jsx'
 import PatientVisits from '@/components/shared/dashboard/Patient-Visits.jsx'
 import SideBar from '@/components/shared/dashboard/sidebar.jsx'
-import DataTable from '@/components/shared/dashboard/tables/AwaitingBillingTable.jsx'
+// import DataTable from '@/components/shared/dashboard/tables/AwaitingBillingTable.jsx'
+import DataTable from '@/components/shared/dashboard/tables/PatientRecordsTable.jsx'
+import SearchModule from '@/components/shared/dashboard/SearchModule.jsx'
 
 
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
@@ -96,95 +98,6 @@ import {
 
 
 const Dashboard = () => {
-  const [position, setPosition] = useState("bottom");
-  const [data, setData] = useState([]);
-
-  useEffect(() => {
-    const getTableData = async() => {
-      // Fetch data from your API here.
-      return [
-        {
-          MR: "728ed52f",
-          patientInfo: "pending",
-          visitingID: "pending",
-          gender: "pending",
-          email: "m@example.com",
-          ConsultingDept: "pending",
-          datedCreated: "pending",
-          action: "pending",
-        },
-        {
-          MR: "728ed52f",
-          patientInfo: "pending",
-          visitingID: "pending",
-          gender: "pending",
-          email: "m@example.com",
-          ConsultingDept: "pending",
-          datedCreated: "pending",
-          action: "pending",
-        },
-        {
-          MR: "728ed52f",
-          patientInfo: "pending",
-          visitingID: "pending",
-          gender: "pending",
-          email: "m@example.com",
-          ConsultingDept: "pending",
-          datedCreated: "pending",
-          action: "pending",
-        },
-        {
-          MR: "728ed52f",
-          patientInfo: "pending",
-          visitingID: "pending",
-          gender: "pending",
-          email: "m@example.com",
-          ConsultingDept: "pending",
-          datedCreated: "pending",
-          action: "pending",
-        },
-        {
-          MR: "728ed52f",
-          patientInfo: "pending",
-          visitingID: "pending",
-          gender: "pending",
-          email: "m@example.com",
-          ConsultingDept: "pending",
-          datedCreated: "pending",
-          action: "pending",
-        },
-        {
-          MR: "728ed52f",
-          patientInfo: "pending",
-          visitingID: "pending",
-          gender: "pending",
-          email: "m@example.com",
-          ConsultingDept: "pending",
-          datedCreated: "pending",
-          action: "pending",
-        },
-        {
-          MR: "728ed52f",
-          patientInfo: "pending",
-          visitingID: "pending",
-          gender: "pending",
-          email: "m@example.com",
-          ConsultingDept: "pending",
-          datedCreated: "pending",
-          action: "pending",
-        },
-        // ...
-      ];
-    }      
-
-    const fetchData = async () => {
-      const data = await getTableData()
-      setData(data);
-    }
-
-    fetchData();
-  }, [])
-
   return (
     <>
       <div className="flex font-[Aeonik]">
@@ -198,17 +111,9 @@ const Dashboard = () => {
           </div>
           <main className="ml-[35px] mr-[25px] flex-grow  lg:max-w-[1020px]">
             <HeaderLabel Name="Erewharighe, Sarah Ebierelayefa" bgColor="#5647FF" Description="You are logged in as a Service Administrator to oversee the registration of Out-Patients. We wish you all the best today." />
+            <SearchModule />
 
-            <div className="flex my-[48px] items-center justify-between">
-              <div className="w-full"><Input rounded="pill" size="lg"
-               placeholder="Search by modules and add to sidebar" className="mr-4 font-light" /></div>
-              <div className="flex items-center">
-                <Button rounded="pill" size="lg" className="mr-4 w-[250px] font-medium bg-[#5647FF] hover:bg-black shadow-lg">Search Module</Button>
-                <Image src={CloseButton} height={40} width={40} alt="Close" className="cursor-pointer" />
-              </div>
-            </div>
-
-            <section className="flex flex-wrap justify-between">
+            <section className="flex flex-wrap justify-between mt-[10px]">
               <DataCardSm Title="Total Patients Registered" Data="80,020" />
               <DataCardSm Title="Total Patients Registered" Data="80,020" />
               <DataCardSm Title="Total Patients Registered" Data="80,020" />
@@ -230,7 +135,7 @@ const Dashboard = () => {
             <section>
               <motion.div 
                 whileHover={{ scale: 1.02, y:-10}}
-                className="w-full relative min-h-[661px] hover:shadow-xl rounded-xl mb-[20px] flex flex-col text-[#232323] border">
+                className="w-full relative min-h-full hover:shadow-xl rounded-xl mb-[20px] flex flex-col text-[#232323] border">
                 <div className="flex items-center p-[20px] justify-between min-h-[77px] border-b border-l-0 border-r-0 border-t-0">
                   <h1 className="text-[20px] font-semibold">Patients Records Today</h1>
                   <div className="flex">

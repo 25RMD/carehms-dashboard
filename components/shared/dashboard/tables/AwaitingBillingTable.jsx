@@ -84,6 +84,7 @@ import {
   } from "@/components/ui/select";
 
 import Cross from '@/public/dashboardIcons/plus.svg';
+import Darrow from '@/public/dashboardIcons/Darrow.svg';
 import Flag from '@/public/dashboardIcons/Flag.svg';
 import RedFlag from '@/public/dashboardIcons/RedFlag.svg';
 import Warning from '@/public/dashboardIcons/warning.svg';
@@ -97,7 +98,7 @@ const data = [
   {
       PatientInfo: "pending1",
       MR: "728ed52f",
-      Bill: "pending", // Assuming Bill is part of the visitID or related info
+      Bill: "999,999", // Assuming Bill is part of the visitID or related info
       OldBills: false, // Assuming Old Bills are part of the visitID or related info
       Department: "pending",
       Action: "pending",
@@ -106,7 +107,7 @@ const data = [
   {
       PatientInfo: "pending2",
       MR: "728ed52",
-      Bill: "pending",
+      Bill: "999,999",
       OldBills: true,
       Department: "pending",
       Action: "pending",
@@ -115,7 +116,7 @@ const data = [
   {
       PatientInfo: "pending3",
       MR: "728ed5",
-      Bill: "pending",
+      Bill: "999,999",
       OldBills: false,
       Department: "pending",
       Action: "pending",
@@ -124,7 +125,7 @@ const data = [
   {
       PatientInfo: "pending",
       MR: "728ed",
-      Bill: "pending",
+      Bill: "999,999",
       OldBills: false,
       Department: "pending",
       Action: "pending",
@@ -133,8 +134,8 @@ const data = [
   {
       PatientInfo: "pending",
       MR: "728e",
-      Bill: "pending",
-      OldBills: false,
+      Bill: "999,999",
+      OldBills: true,
       Department: "pending",
       Action: "pending",
       email: "pending@example.com" // Example email for illustration
@@ -183,17 +184,17 @@ const data = [
         header: ({ column }) => {
           return (
             <Button
-              className="p-0 m-0 text-[14px]"
+              className="p-0 m-0 text-[14px] font-semibold"
               variant="ghost"
               onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             >
-            Patient full name, Email, Photo
+            Patient Information
             </Button>
           );
         },
         cell: ({ row }) => 
         <div className="lowercase flex items-center">
-          <Image src={Avatar}/>
+          <Image src={Avatar} height={48} width={48}/>
           <div className="flex flex-col ml-2 max-w-fit">
             {row.getValue("PatientInfo")}
           </div>
@@ -211,7 +212,7 @@ const data = [
         header: ({ column }) => {
           return (
             <Button
-              className="p-0 text-[14px]"
+              className="p-0 text-[14px] font-semibold"
               variant="ghost"
               onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             >
@@ -320,9 +321,9 @@ const data = [
         </div>
         <div className="overflow-x-auto">
           <Table className="w-full border-l-0 border-r-0">
-            <TableHeader className="bg-[#F5F5F5] text-left text-black font-bold">
+            <TableHeader className="bg-[#FAFAFA] text-left text-black font-bold border-b">
               {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id} className="">
+                <TableRow key={headerGroup.id} className="p-[8px]">
                   {headerGroup.headers.map((header) => {
                     return (
                       <TableHead key={header.id} className="text-[14px]">
@@ -336,9 +337,9 @@ const data = [
             <TableBody>
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="h-[56px]">
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className=" border-b-0">
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id} className="truncate text-sm">
+                      <TableCell key={cell.id} className="truncate text-sm border-b-0 h-[56px]">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     ))}
@@ -354,77 +355,9 @@ const data = [
             </TableBody>
           </Table>
         </div>
-        <div className="flex w-full bottom-0 p-[20px] justify-between items-center">
-          <div className="flex items-center justify-between w-full px-2">
-            <div className="flex-1 text-sm text-muted-foreground">
-                {table.getFilteredSelectedRowModel().rows.length} of{" "}
-                {table.getFilteredRowModel().rows.length} row(s) selected.
-            </div>
-            <div className="flex items-center space-x-6 lg:space-x-8">
-              <div className="flex items-center space-x-2">
-                <p className="text-sm font-medium">Rows per page</p>
-                <Select
-                    value={`${table.getState().pagination.pageSize}`}
-                    onValueChange={(value) => {
-                    table.setPageSize(Number(value));
-                    }}
-                >
-                    <SelectTrigger className="h-8 w-[70px]">
-                    <SelectValue placeholder={table.getState().pagination.pageSize} />
-                    </SelectTrigger>
-                    <SelectContent side="top">
-                    {[10, 20, 30, 40, 50].map((pageSize) => (
-                        <SelectItem key={pageSize} value={`${pageSize}`}>
-                        {pageSize}
-                        </SelectItem>
-                    ))}
-                    </SelectContent>
-                </Select>
-              </div>
-              <div className="flex w-[100px] items-center justify-center text-sm font-medium">
-                Page {table.getState().pagination.pageIndex + 1} of{" "}
-                {table.getPageCount()}
-              </div>
-              <div className="flex items-center space-x-2">
-                <Button
-                    variant="outline"
-                    className="hidden h-8 w-8 p-0 lg:flex"
-                    onClick={() => table.setPageIndex(0)}
-                    disabled={!table.getCanPreviousPage()}
-                >
-                    <span className="sr-only">Go to first page</span>
-                    <DoubleArrowLeftIcon className="h-4 w-4" />
-                </Button>
-                <Button
-                    variant="outline"
-                    className="h-8 w-8 p-0"
-                    onClick={() => table.previousPage()}
-                    disabled={!table.getCanPreviousPage()}
-                >
-                    <span className="sr-only">Go to previous page</span>
-                    <ChevronLeftIcon className="h-4 w-4" />
-                </Button>
-                <Button
-                    variant="outline"
-                    className="h-8 w-8 p-0"
-                    onClick={() => table.nextPage()}
-                    disabled={!table.getCanNextPage()}
-                >
-                    <span className="sr-only">Go to next page</span>
-                    <ChevronRightIcon className="h-4 w-4" />
-                </Button>
-                <Button
-                    variant="outline"
-                    className="hidden h-8 w-8 p-0 lg:flex"
-                    onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-                    disabled={!table.getCanNextPage()}
-                >
-                    <span className="sr-only">Go to last page</span>
-                    <DoubleArrowRightIcon className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
+        <div className="flex w-full bottom-0 p-[20px] gap-[0px] justify-center items-center">
+          <h1 className='text-[#1B08FD] text-sm font-semibold hover:underline hover:cursor-pointer'><a>See incoming billings transaction for today</a></h1>
+          <Image src={Darrow} />
         </div>
       </div>
     );
