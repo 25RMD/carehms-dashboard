@@ -1,6 +1,6 @@
-# Hospital Management System — Frontend
+# CareHMS Dashboard — Hospital Management System Frontend
 
-The web dashboard for a hospital management system, used by front-desk and clinical staff to register patients, manage records and follow hospital activity. It's built with **Next.js** and works with the [CareHMS API](https://github.com/25RMD/HMS_API).
+The web dashboard for a hospital management system, used by front-desk and clinical staff to register patients, manage records and follow hospital activity. It's built with **Next.js** and works with the [CareHMS API](https://github.com/25RMD/carehms-api).
 
 ## Features
 
@@ -42,4 +42,4 @@ npm install
 npm run dev   # http://localhost:3000
 ```
 
-Start the [CareHMS API](https://github.com/25RMD/HMS_API) first so the dashboard has live data.
+Start the [CareHMS API](https://github.com/25RMD/carehms-api) first so the dashboard has live data.
